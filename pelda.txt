@@ -1,0 +1,89 @@
+egész szám egyenlő 10;
+valós pi egyenlő 3.14;
+igazhamis aktív egyenlő igaz;
+igazhamis inaktív egyenlő hamis;
+
+egész osszeadas egyenlő 5 plusz 3;
+egész kivonas egyenlő 10 minusz 4;
+egész szorzas egyenlő 6 szor 7;
+egész osztas egyenlő 20 osztva 4;
+egész komplex egyenlő (10 plusz 5) szor (8 minusz 3);
+
+igazhamis nagyobb_teszt egyenlő szám nagyobb 5;
+igazhamis kisebb_teszt egyenlő szám kisebb 20;
+igazhamis nagyobb_egyenlo_teszt egyenlő szám nagyobbegyenlő 10;
+igazhamis kisebb_egyenlo_teszt egyenlő osszeadas kisebbegyenlő 50;
+igazhamis egyenlo_teszt egyenlő szám egyenlővele 10;
+igazhamis nem_egyenlo_teszt egyenlő szám nemegyenlő 0;
+
+igazhamis es_muvelet egyenlő igaz és hamis;
+igazhamis vagy_muvelet egyenlő igaz vagy hamis;
+igazhamis nem_muvelet egyenlő nem hamis;
+igazhamis osszetett_logika egyenlő (szám nagyobb 5) és (pi kisebb 4);
+
+szám egyenlő 15;
+pi egyenlő 3.14159;
+aktív egyenlő hamis;
+
+ki(szám);
+ki(42);
+ki(pi);
+ki(szám plusz 100);
+
+ha szám nagyobb 10 akkor:
+    ki(999);
+vége;
+
+ha szám egyenlővele 15 akkor:
+    ki(1000);
+    egész temp egyenlő 50;
+    ki(temp);
+különben:
+    ki(2000);
+    ki(3000);
+vége;
+
+ha aktív egyenlővele hamis akkor:
+    ha szám nagyobb 10 akkor:
+        ki(5000);
+        ha pi kisebb 4 akkor:
+            ki(6000);
+        vége;
+    különben:
+        ki(7000);
+    vége;
+vége;
+
+egész szamlalo egyenlő 0;
+amig szamlalo kisebb 5 ciklus:
+    ki(szamlalo);
+    szamlalo egyenlő szamlalo plusz 1;
+vége;
+
+egész i egyenlő 0;
+amig i kisebb 10 ciklus:
+    ha i nagyobbegyenlő 5 akkor:
+        ki(i);
+        ha i egyenlővele 7 akkor:
+            ki(777);
+        különben:
+            ki(888);
+        vége;
+    különben:
+        ki(999);
+    vége;
+    i egyenlő i plusz 1;
+vége;
+
+egész zart1 egyenlő (10 plusz 20) szor 3;
+egész zart2 egyenlő 10 plusz (20 szor 3);
+igazhamis zart_logika egyenlő (szám nagyobb 10) és ((pi kisebb 4) vagy (aktív egyenlővele igaz));
+
+egész minden_aritmetika egyenlő ((10 plusz 5) szor 3) minusz ((20 osztva 4) plusz 1);
+igazhamis minden_logika egyenlő ((szám nagyobb 5) és (pi kisebb 10)) vagy ((nem aktív) és (szám nemegyenlő 0));
+
+valós valos1 egyenlő 123.456;
+valós valos2 egyenlő 0.001;
+valós valos_muvelet egyenlő valos1 plusz valos2 szor 2.5;
+
+ki(9999);

@@ -1,0 +1,75 @@
+Valtozo deklaralva [sor: 1]: 'adatok' -> 'adatok_0' (egesz_tomb)
+Tomb deklaracio: adatok (adatok_0)
+Valtozo deklaralva [sor: 2]: 'n' -> 'n_0' (egesz)
+HIBA [sor: 3]: Tipus inkompatibilis: egesz plusz valos
+Valtozo deklaralva [sor: 3]: 'i' -> 'i_0' (egesz)
+Valtozo deklaralva [sor: 4]: 'j' -> 'j_0' (egesz)
+Valtozo deklaralva [sor: 5]: 'temp' -> 'temp_0' (egesz)
+HIBA [sor: 7]: Tipus inkompatibilis: valos plusz egesz
+Tomb ertekadas: adatok
+Tomb ertekadas: adatok
+Tomb ertekadas: adatok
+Tomb ertekadas: adatok
+Tomb ertekadas: adatok
+Kiiras utasitas
+Ertekadas: i2
+HIBA [sor: 15]: 'i2' valtozo nincs deklaralva!
+Valtozo olvasasa: i -> i_0
+Valtozo olvasasa: n -> n_0
+--- Uj blokk (scope) nyitva (ID: 1) ---
+Ertekadas: j
+Valtozo olvasasa: n -> n_0
+Valtozo olvasasa: i -> i_0
+Valtozo deklaralva [sor: 18]: 'limit' -> 'limit_1' (egesz)
+Valtozo olvasasa: j -> j_0
+Valtozo olvasasa: limit -> limit_1
+--- Uj blokk (scope) nyitva (ID: 2) ---
+Valtozo olvasasa: j -> j_0
+Valtozo deklaralva [sor: 21]: 'a' -> 'a_2' (egesz)
+Valtozo olvasasa: j -> j_0
+Valtozo deklaralva [sor: 22]: 'b' -> 'b_2' (egesz)
+Valtozo olvasasa: a -> a_2
+Valtozo olvasasa: b -> b_2
+--- Uj blokk (scope) nyitva (ID: 3) ---
+Valtozo olvasasa: j -> j_0
+Valtozo deklaralva [sor: 25]: 'ideiglenes' -> 'ideiglenes_3' (egesz)
+Valtozo olvasasa: j -> j_0
+Valtozo olvasasa: j -> j_0
+Tomb ertekadas: adatok
+Valtozo olvasasa: j -> j_0
+Valtozo olvasasa: ideiglenes -> ideiglenes_3
+Tomb ertekadas: adatok
+--- Blokk (scope) lezarva ---
+Ha utasitas (egyagu)
+Valtozo olvasasa: j -> j_0
+Ertekadas: j
+--- Blokk (scope) lezarva ---
+Ciklus utasitas
+Valtozo olvasasa: i -> i_0
+Ertekadas: i
+--- Blokk (scope) lezarva ---
+Ciklus utasitas
+Kiiras utasitas
+Valtozo olvasasa: adatok -> adatok_0
+Kiiras utasitas
+Valtozo deklaralva [sor: 39]: 'osszeg' -> 'osszeg_0' (valos)
+Ertekadas: i
+Valtozo olvasasa: i -> i_0
+Valtozo olvasasa: n -> n_0
+--- Uj blokk (scope) nyitva (ID: 4) ---
+Valtozo olvasasa: osszeg -> osszeg_0
+Valtozo olvasasa: i -> i_0
+HIBA [sor: 42]: Tipus inkompatibilis: valos plusz egesz
+Ertekadas: osszeg
+Valtozo olvasasa: i -> i_0
+Ertekadas: i
+--- Blokk (scope) lezarva ---
+Ciklus utasitas
+Valtozo olvasasa: osszeg -> osszeg_0
+Valtozo olvasasa: n -> n_0
+Valtozo deklaralva [sor: 46]: 'atlag' -> 'atlag_0' (valos)
+Valtozo olvasasa: osszeg -> osszeg_0
+Kiiras utasitas
+Valtozo olvasasa: atlag -> atlag_0
+Kiiras utasitas
+Program elemzes befejezve.

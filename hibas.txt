@@ -1,0 +1,13 @@
+ki(nemLetezik);
+
+egész szám egyenlő 10;
+
+egész eredmény egyenlő ismeretlen plusz 5;
+
+ha nemletezoValtozo nagyobb 10 akkor:
+    ki(100);
+vége;
+
+amig nemDeklaraltCiklus kisebb 5 ciklus:
+    ki(1);
+vége;

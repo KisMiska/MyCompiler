@@ -1,0 +1,1927 @@
+Grammar
+
+    0 $accept: program $end
+
+    1 program: utasitas_lista
+    2        | error
+
+    3 utasitas_lista: utasitas
+    4               | utasitas_lista utasitas
+
+    5 utasitas: deklaracio
+    6         | ertekadas
+    7         | io_utasitas
+    8         | ha_utasitas
+    9         | ciklus_utasitas
+   10         | error PONTOSVESSZO
+
+   11 scope_be: /* empty */
+
+   12 scope_ki: /* empty */
+
+   13 deklaracio: tipus AZONOSITO EGYENLO kifejezes PONTOSVESSZO
+   14           | tipus TOMB AZONOSITO BAL_SZOGZAROJEL EGESZ_SZAM JOBB_SZOGZAROJEL PONTOSVESSZO
+
+   15 tipus: EGESZ
+   16      | VALOS
+   17      | IGAZHAMIS
+
+   18 ertekadas: AZONOSITO EGYENLO kifejezes PONTOSVESSZO
+   19          | AZONOSITO BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL EGYENLO kifejezes PONTOSVESSZO
+
+   20 io_utasitas: KI BAL_ZAROJEL kifejezes JOBB_ZAROJEL PONTOSVESSZO
+   21            | BE BAL_ZAROJEL AZONOSITO JOBB_ZAROJEL PONTOSVESSZO
+
+   22 ha_fej: HA kifejezes AKKOR KETTOSPONT
+
+   23 ha_ag_kozos: ha_fej scope_be utasitas_lista scope_ki
+
+   24 ha_utasitas: ha_ag_kozos VEGE PONTOSVESSZO
+
+   25 $@1: /* empty */
+
+   26 ha_utasitas: ha_ag_kozos KULONBEN $@1 KETTOSPONT scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+   27 ciklus_fej: AMIG kifejezes CIKLUS KETTOSPONT
+
+   28 ciklus_utasitas: ciklus_fej scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+   29 kifejezes: EGESZ_SZAM
+   30          | VALOS_SZAM
+   31          | IGAZ
+   32          | HAMIS
+   33          | AZONOSITO
+   34          | AZONOSITO BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL
+   35          | EGESZ BAL_ZAROJEL kifejezes JOBB_ZAROJEL
+   36          | VALOS BAL_ZAROJEL kifejezes JOBB_ZAROJEL
+   37          | BAL_ZAROJEL kifejezes JOBB_ZAROJEL
+   38          | kifejezes PLUSZ kifejezes
+   39          | kifejezes MINUSZ kifejezes
+   40          | kifejezes SZOR kifejezes
+   41          | kifejezes OSZT kifejezes
+   42          | kifejezes NAGYOBB kifejezes
+   43          | kifejezes KISEBB kifejezes
+   44          | kifejezes NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes KISEBB_EGYENLO kifejezes
+   46          | kifejezes EGYENLO_EGYENLO kifejezes
+   47          | kifejezes NEM_EGYENLO kifejezes
+   48          | kifejezes ES kifejezes
+   49          | kifejezes VAGY kifejezes
+   50          | NEM kifejezes
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+error (256) 2 10
+EGESZ (258) 15 35
+VALOS (259) 16 36
+IGAZHAMIS (260) 17
+HA (261) 22
+AKKOR (262) 22
+KULONBEN (263) 26
+AMIG (264) 27
+CIKLUS (265) 27
+KI (266) 20
+BE (267) 21
+ES (268) 48
+VAGY (269) 49
+NEM (270) 50
+IGAZ (271) 31
+HAMIS (272) 32
+VEGE (273) 24 26 28
+NAGYOBB_EGYENLO (274) 44
+KISEBB_EGYENLO (275) 45
+EGYENLO_EGYENLO (276) 46
+NEM_EGYENLO (277) 47
+EGYENLO (278) 13 18 19
+NAGYOBB (279) 42
+KISEBB (280) 43
+PLUSZ (281) 38
+MINUSZ (282) 39
+SZOR (283) 40
+OSZT (284) 41
+VALOS_SZAM (285) 30
+EGESZ_SZAM (286) 14 29
+AZONOSITO (287) 13 14 18 19 21 33 34
+BAL_ZAROJEL (288) 20 21 35 36 37
+JOBB_ZAROJEL (289) 20 21 35 36 37
+PONTOSVESSZO (290) 10 13 14 18 19 20 21 24 26 28
+KETTOSPONT (291) 22 26 27
+TOMB (292) 14
+BAL_SZOGZAROJEL (293) 14 19 34
+JOBB_SZOGZAROJEL (294) 14 19 34
+
+
+Nonterminals, with rules where they appear
+
+$accept (40)
+    on left: 0
+program (41)
+    on left: 1 2, on right: 0
+utasitas_lista (42)
+    on left: 3 4, on right: 1 4 23 26 28
+utasitas (43)
+    on left: 5 6 7 8 9 10, on right: 3 4
+scope_be (44)
+    on left: 11, on right: 23 26 28
+scope_ki (45)
+    on left: 12, on right: 23 26 28
+deklaracio (46)
+    on left: 13 14, on right: 5
+tipus (47)
+    on left: 15 16 17, on right: 13 14
+ertekadas (48)
+    on left: 18 19, on right: 6
+io_utasitas (49)
+    on left: 20 21, on right: 7
+ha_fej (50)
+    on left: 22, on right: 23
+ha_ag_kozos (51)
+    on left: 23, on right: 24 26
+ha_utasitas (52)
+    on left: 24 26, on right: 8
+$@1 (53)
+    on left: 25, on right: 26
+ciklus_fej (54)
+    on left: 27, on right: 28
+ciklus_utasitas (55)
+    on left: 28, on right: 9
+kifejezes (56)
+    on left: 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46
+    47 48 49 50, on right: 13 18 19 20 22 27 34 35 36 37 38 39 40 41
+    42 43 44 45 46 47 48 49 50
+
+
+state 0
+
+    0 $accept: . program $end
+
+    error      shift, and go to state 1
+    EGESZ      shift, and go to state 2
+    VALOS      shift, and go to state 3
+    IGAZHAMIS  shift, and go to state 4
+    HA         shift, and go to state 5
+    AMIG       shift, and go to state 6
+    KI         shift, and go to state 7
+    BE         shift, and go to state 8
+    AZONOSITO  shift, and go to state 9
+
+    program          go to state 10
+    utasitas_lista   go to state 11
+    utasitas         go to state 12
+    deklaracio       go to state 13
+    tipus            go to state 14
+    ertekadas        go to state 15
+    io_utasitas      go to state 16
+    ha_fej           go to state 17
+    ha_ag_kozos      go to state 18
+    ha_utasitas      go to state 19
+    ciklus_fej       go to state 20
+    ciklus_utasitas  go to state 21
+
+
+state 1
+
+    2 program: error .
+   10 utasitas: error . PONTOSVESSZO
+
+    PONTOSVESSZO  shift, and go to state 22
+
+    $default  reduce using rule 2 (program)
+
+
+state 2
+
+   15 tipus: EGESZ .
+
+    $default  reduce using rule 15 (tipus)
+
+
+state 3
+
+   16 tipus: VALOS .
+
+    $default  reduce using rule 16 (tipus)
+
+
+state 4
+
+   17 tipus: IGAZHAMIS .
+
+    $default  reduce using rule 17 (tipus)
+
+
+state 5
+
+   22 ha_fej: HA . kifejezes AKKOR KETTOSPONT
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 32
+
+
+state 6
+
+   27 ciklus_fej: AMIG . kifejezes CIKLUS KETTOSPONT
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 33
+
+
+state 7
+
+   20 io_utasitas: KI . BAL_ZAROJEL kifejezes JOBB_ZAROJEL PONTOSVESSZO
+
+    BAL_ZAROJEL  shift, and go to state 34
+
+
+state 8
+
+   21 io_utasitas: BE . BAL_ZAROJEL AZONOSITO JOBB_ZAROJEL PONTOSVESSZO
+
+    BAL_ZAROJEL  shift, and go to state 35
+
+
+state 9
+
+   18 ertekadas: AZONOSITO . EGYENLO kifejezes PONTOSVESSZO
+   19          | AZONOSITO . BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL EGYENLO kifejezes PONTOSVESSZO
+
+    EGYENLO          shift, and go to state 36
+    BAL_SZOGZAROJEL  shift, and go to state 37
+
+
+state 10
+
+    0 $accept: program . $end
+
+    $end  shift, and go to state 38
+
+
+state 11
+
+    1 program: utasitas_lista .
+    4 utasitas_lista: utasitas_lista . utasitas
+
+    error      shift, and go to state 39
+    EGESZ      shift, and go to state 2
+    VALOS      shift, and go to state 3
+    IGAZHAMIS  shift, and go to state 4
+    HA         shift, and go to state 5
+    AMIG       shift, and go to state 6
+    KI         shift, and go to state 7
+    BE         shift, and go to state 8
+    AZONOSITO  shift, and go to state 9
+
+    $end  reduce using rule 1 (program)
+
+    utasitas         go to state 40
+    deklaracio       go to state 13
+    tipus            go to state 14
+    ertekadas        go to state 15
+    io_utasitas      go to state 16
+    ha_fej           go to state 17
+    ha_ag_kozos      go to state 18
+    ha_utasitas      go to state 19
+    ciklus_fej       go to state 20
+    ciklus_utasitas  go to state 21
+
+
+state 12
+
+    3 utasitas_lista: utasitas .
+
+    $default  reduce using rule 3 (utasitas_lista)
+
+
+state 13
+
+    5 utasitas: deklaracio .
+
+    $default  reduce using rule 5 (utasitas)
+
+
+state 14
+
+   13 deklaracio: tipus . AZONOSITO EGYENLO kifejezes PONTOSVESSZO
+   14           | tipus . TOMB AZONOSITO BAL_SZOGZAROJEL EGESZ_SZAM JOBB_SZOGZAROJEL PONTOSVESSZO
+
+    AZONOSITO  shift, and go to state 41
+    TOMB       shift, and go to state 42
+
+
+state 15
+
+    6 utasitas: ertekadas .
+
+    $default  reduce using rule 6 (utasitas)
+
+
+state 16
+
+    7 utasitas: io_utasitas .
+
+    $default  reduce using rule 7 (utasitas)
+
+
+state 17
+
+   23 ha_ag_kozos: ha_fej . scope_be utasitas_lista scope_ki
+
+    $default  reduce using rule 11 (scope_be)
+
+    scope_be  go to state 43
+
+
+state 18
+
+   24 ha_utasitas: ha_ag_kozos . VEGE PONTOSVESSZO
+   26            | ha_ag_kozos . KULONBEN $@1 KETTOSPONT scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+    KULONBEN  shift, and go to state 44
+    VEGE      shift, and go to state 45
+
+
+state 19
+
+    8 utasitas: ha_utasitas .
+
+    $default  reduce using rule 8 (utasitas)
+
+
+state 20
+
+   28 ciklus_utasitas: ciklus_fej . scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+    $default  reduce using rule 11 (scope_be)
+
+    scope_be  go to state 46
+
+
+state 21
+
+    9 utasitas: ciklus_utasitas .
+
+    $default  reduce using rule 9 (utasitas)
+
+
+state 22
+
+   10 utasitas: error PONTOSVESSZO .
+
+    $default  reduce using rule 10 (utasitas)
+
+
+state 23
+
+   35 kifejezes: EGESZ . BAL_ZAROJEL kifejezes JOBB_ZAROJEL
+
+    BAL_ZAROJEL  shift, and go to state 47
+
+
+state 24
+
+   36 kifejezes: VALOS . BAL_ZAROJEL kifejezes JOBB_ZAROJEL
+
+    BAL_ZAROJEL  shift, and go to state 48
+
+
+state 25
+
+   50 kifejezes: NEM . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 49
+
+
+state 26
+
+   31 kifejezes: IGAZ .
+
+    $default  reduce using rule 31 (kifejezes)
+
+
+state 27
+
+   32 kifejezes: HAMIS .
+
+    $default  reduce using rule 32 (kifejezes)
+
+
+state 28
+
+   30 kifejezes: VALOS_SZAM .
+
+    $default  reduce using rule 30 (kifejezes)
+
+
+state 29
+
+   29 kifejezes: EGESZ_SZAM .
+
+    $default  reduce using rule 29 (kifejezes)
+
+
+state 30
+
+   33 kifejezes: AZONOSITO .
+   34          | AZONOSITO . BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL
+
+    BAL_SZOGZAROJEL  shift, and go to state 50
+
+    $default  reduce using rule 33 (kifejezes)
+
+
+state 31
+
+   37 kifejezes: BAL_ZAROJEL . kifejezes JOBB_ZAROJEL
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 51
+
+
+state 32
+
+   22 ha_fej: HA kifejezes . AKKOR KETTOSPONT
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    AKKOR            shift, and go to state 52
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+
+
+state 33
+
+   27 ciklus_fej: AMIG kifejezes . CIKLUS KETTOSPONT
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    CIKLUS           shift, and go to state 65
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+
+
+state 34
+
+   20 io_utasitas: KI BAL_ZAROJEL . kifejezes JOBB_ZAROJEL PONTOSVESSZO
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 66
+
+
+state 35
+
+   21 io_utasitas: BE BAL_ZAROJEL . AZONOSITO JOBB_ZAROJEL PONTOSVESSZO
+
+    AZONOSITO  shift, and go to state 67
+
+
+state 36
+
+   18 ertekadas: AZONOSITO EGYENLO . kifejezes PONTOSVESSZO
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 68
+
+
+state 37
+
+   19 ertekadas: AZONOSITO BAL_SZOGZAROJEL . kifejezes JOBB_SZOGZAROJEL EGYENLO kifejezes PONTOSVESSZO
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 69
+
+
+state 38
+
+    0 $accept: program $end .
+
+    $default  accept
+
+
+state 39
+
+   10 utasitas: error . PONTOSVESSZO
+
+    PONTOSVESSZO  shift, and go to state 22
+
+
+state 40
+
+    4 utasitas_lista: utasitas_lista utasitas .
+
+    $default  reduce using rule 4 (utasitas_lista)
+
+
+state 41
+
+   13 deklaracio: tipus AZONOSITO . EGYENLO kifejezes PONTOSVESSZO
+
+    EGYENLO  shift, and go to state 70
+
+
+state 42
+
+   14 deklaracio: tipus TOMB . AZONOSITO BAL_SZOGZAROJEL EGESZ_SZAM JOBB_SZOGZAROJEL PONTOSVESSZO
+
+    AZONOSITO  shift, and go to state 71
+
+
+state 43
+
+   23 ha_ag_kozos: ha_fej scope_be . utasitas_lista scope_ki
+
+    error      shift, and go to state 39
+    EGESZ      shift, and go to state 2
+    VALOS      shift, and go to state 3
+    IGAZHAMIS  shift, and go to state 4
+    HA         shift, and go to state 5
+    AMIG       shift, and go to state 6
+    KI         shift, and go to state 7
+    BE         shift, and go to state 8
+    AZONOSITO  shift, and go to state 9
+
+    utasitas_lista   go to state 72
+    utasitas         go to state 12
+    deklaracio       go to state 13
+    tipus            go to state 14
+    ertekadas        go to state 15
+    io_utasitas      go to state 16
+    ha_fej           go to state 17
+    ha_ag_kozos      go to state 18
+    ha_utasitas      go to state 19
+    ciklus_fej       go to state 20
+    ciklus_utasitas  go to state 21
+
+
+state 44
+
+   26 ha_utasitas: ha_ag_kozos KULONBEN . $@1 KETTOSPONT scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+    $default  reduce using rule 25 ($@1)
+
+    $@1  go to state 73
+
+
+state 45
+
+   24 ha_utasitas: ha_ag_kozos VEGE . PONTOSVESSZO
+
+    PONTOSVESSZO  shift, and go to state 74
+
+
+state 46
+
+   28 ciklus_utasitas: ciklus_fej scope_be . utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+    error      shift, and go to state 39
+    EGESZ      shift, and go to state 2
+    VALOS      shift, and go to state 3
+    IGAZHAMIS  shift, and go to state 4
+    HA         shift, and go to state 5
+    AMIG       shift, and go to state 6
+    KI         shift, and go to state 7
+    BE         shift, and go to state 8
+    AZONOSITO  shift, and go to state 9
+
+    utasitas_lista   go to state 75
+    utasitas         go to state 12
+    deklaracio       go to state 13
+    tipus            go to state 14
+    ertekadas        go to state 15
+    io_utasitas      go to state 16
+    ha_fej           go to state 17
+    ha_ag_kozos      go to state 18
+    ha_utasitas      go to state 19
+    ciklus_fej       go to state 20
+    ciklus_utasitas  go to state 21
+
+
+state 47
+
+   35 kifejezes: EGESZ BAL_ZAROJEL . kifejezes JOBB_ZAROJEL
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 76
+
+
+state 48
+
+   36 kifejezes: VALOS BAL_ZAROJEL . kifejezes JOBB_ZAROJEL
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 77
+
+
+state 49
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+   50          | NEM kifejezes .
+
+    $default  reduce using rule 50 (kifejezes)
+
+
+state 50
+
+   34 kifejezes: AZONOSITO BAL_SZOGZAROJEL . kifejezes JOBB_SZOGZAROJEL
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 78
+
+
+state 51
+
+   37 kifejezes: BAL_ZAROJEL kifejezes . JOBB_ZAROJEL
+   38          | kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+    JOBB_ZAROJEL     shift, and go to state 79
+
+
+state 52
+
+   22 ha_fej: HA kifejezes AKKOR . KETTOSPONT
+
+    KETTOSPONT  shift, and go to state 80
+
+
+state 53
+
+   48 kifejezes: kifejezes ES . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 81
+
+
+state 54
+
+   49 kifejezes: kifejezes VAGY . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 82
+
+
+state 55
+
+   44 kifejezes: kifejezes NAGYOBB_EGYENLO . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 83
+
+
+state 56
+
+   45 kifejezes: kifejezes KISEBB_EGYENLO . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 84
+
+
+state 57
+
+   46 kifejezes: kifejezes EGYENLO_EGYENLO . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 85
+
+
+state 58
+
+   47 kifejezes: kifejezes NEM_EGYENLO . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 86
+
+
+state 59
+
+   42 kifejezes: kifejezes NAGYOBB . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 87
+
+
+state 60
+
+   43 kifejezes: kifejezes KISEBB . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 88
+
+
+state 61
+
+   38 kifejezes: kifejezes PLUSZ . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 89
+
+
+state 62
+
+   39 kifejezes: kifejezes MINUSZ . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 90
+
+
+state 63
+
+   40 kifejezes: kifejezes SZOR . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 91
+
+
+state 64
+
+   41 kifejezes: kifejezes OSZT . kifejezes
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 92
+
+
+state 65
+
+   27 ciklus_fej: AMIG kifejezes CIKLUS . KETTOSPONT
+
+    KETTOSPONT  shift, and go to state 93
+
+
+state 66
+
+   20 io_utasitas: KI BAL_ZAROJEL kifejezes . JOBB_ZAROJEL PONTOSVESSZO
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+    JOBB_ZAROJEL     shift, and go to state 94
+
+
+state 67
+
+   21 io_utasitas: BE BAL_ZAROJEL AZONOSITO . JOBB_ZAROJEL PONTOSVESSZO
+
+    JOBB_ZAROJEL  shift, and go to state 95
+
+
+state 68
+
+   18 ertekadas: AZONOSITO EGYENLO kifejezes . PONTOSVESSZO
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+    PONTOSVESSZO     shift, and go to state 96
+
+
+state 69
+
+   19 ertekadas: AZONOSITO BAL_SZOGZAROJEL kifejezes . JOBB_SZOGZAROJEL EGYENLO kifejezes PONTOSVESSZO
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES                shift, and go to state 53
+    VAGY              shift, and go to state 54
+    NAGYOBB_EGYENLO   shift, and go to state 55
+    KISEBB_EGYENLO    shift, and go to state 56
+    EGYENLO_EGYENLO   shift, and go to state 57
+    NEM_EGYENLO       shift, and go to state 58
+    NAGYOBB           shift, and go to state 59
+    KISEBB            shift, and go to state 60
+    PLUSZ             shift, and go to state 61
+    MINUSZ            shift, and go to state 62
+    SZOR              shift, and go to state 63
+    OSZT              shift, and go to state 64
+    JOBB_SZOGZAROJEL  shift, and go to state 97
+
+
+state 70
+
+   13 deklaracio: tipus AZONOSITO EGYENLO . kifejezes PONTOSVESSZO
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 98
+
+
+state 71
+
+   14 deklaracio: tipus TOMB AZONOSITO . BAL_SZOGZAROJEL EGESZ_SZAM JOBB_SZOGZAROJEL PONTOSVESSZO
+
+    BAL_SZOGZAROJEL  shift, and go to state 99
+
+
+state 72
+
+    4 utasitas_lista: utasitas_lista . utasitas
+   23 ha_ag_kozos: ha_fej scope_be utasitas_lista . scope_ki
+
+    error      shift, and go to state 39
+    EGESZ      shift, and go to state 2
+    VALOS      shift, and go to state 3
+    IGAZHAMIS  shift, and go to state 4
+    HA         shift, and go to state 5
+    AMIG       shift, and go to state 6
+    KI         shift, and go to state 7
+    BE         shift, and go to state 8
+    AZONOSITO  shift, and go to state 9
+
+    KULONBEN  reduce using rule 12 (scope_ki)
+    VEGE      reduce using rule 12 (scope_ki)
+
+    utasitas         go to state 40
+    scope_ki         go to state 100
+    deklaracio       go to state 13
+    tipus            go to state 14
+    ertekadas        go to state 15
+    io_utasitas      go to state 16
+    ha_fej           go to state 17
+    ha_ag_kozos      go to state 18
+    ha_utasitas      go to state 19
+    ciklus_fej       go to state 20
+    ciklus_utasitas  go to state 21
+
+
+state 73
+
+   26 ha_utasitas: ha_ag_kozos KULONBEN $@1 . KETTOSPONT scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+    KETTOSPONT  shift, and go to state 101
+
+
+state 74
+
+   24 ha_utasitas: ha_ag_kozos VEGE PONTOSVESSZO .
+
+    $default  reduce using rule 24 (ha_utasitas)
+
+
+state 75
+
+    4 utasitas_lista: utasitas_lista . utasitas
+   28 ciklus_utasitas: ciklus_fej scope_be utasitas_lista . scope_ki VEGE PONTOSVESSZO
+
+    error      shift, and go to state 39
+    EGESZ      shift, and go to state 2
+    VALOS      shift, and go to state 3
+    IGAZHAMIS  shift, and go to state 4
+    HA         shift, and go to state 5
+    AMIG       shift, and go to state 6
+    KI         shift, and go to state 7
+    BE         shift, and go to state 8
+    AZONOSITO  shift, and go to state 9
+
+    VEGE  reduce using rule 12 (scope_ki)
+
+    utasitas         go to state 40
+    scope_ki         go to state 102
+    deklaracio       go to state 13
+    tipus            go to state 14
+    ertekadas        go to state 15
+    io_utasitas      go to state 16
+    ha_fej           go to state 17
+    ha_ag_kozos      go to state 18
+    ha_utasitas      go to state 19
+    ciklus_fej       go to state 20
+    ciklus_utasitas  go to state 21
+
+
+state 76
+
+   35 kifejezes: EGESZ BAL_ZAROJEL kifejezes . JOBB_ZAROJEL
+   38          | kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+    JOBB_ZAROJEL     shift, and go to state 103
+
+
+state 77
+
+   36 kifejezes: VALOS BAL_ZAROJEL kifejezes . JOBB_ZAROJEL
+   38          | kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+    JOBB_ZAROJEL     shift, and go to state 104
+
+
+state 78
+
+   34 kifejezes: AZONOSITO BAL_SZOGZAROJEL kifejezes . JOBB_SZOGZAROJEL
+   38          | kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES                shift, and go to state 53
+    VAGY              shift, and go to state 54
+    NAGYOBB_EGYENLO   shift, and go to state 55
+    KISEBB_EGYENLO    shift, and go to state 56
+    EGYENLO_EGYENLO   shift, and go to state 57
+    NEM_EGYENLO       shift, and go to state 58
+    NAGYOBB           shift, and go to state 59
+    KISEBB            shift, and go to state 60
+    PLUSZ             shift, and go to state 61
+    MINUSZ            shift, and go to state 62
+    SZOR              shift, and go to state 63
+    OSZT              shift, and go to state 64
+    JOBB_SZOGZAROJEL  shift, and go to state 105
+
+
+state 79
+
+   37 kifejezes: BAL_ZAROJEL kifejezes JOBB_ZAROJEL .
+
+    $default  reduce using rule 37 (kifejezes)
+
+
+state 80
+
+   22 ha_fej: HA kifejezes AKKOR KETTOSPONT .
+
+    $default  reduce using rule 22 (ha_fej)
+
+
+state 81
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   48          | kifejezes ES kifejezes .
+   49          | kifejezes . VAGY kifejezes
+
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+
+    $default  reduce using rule 48 (kifejezes)
+
+
+state 82
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+   49          | kifejezes VAGY kifejezes .
+
+    ES               shift, and go to state 53
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+
+    $default  reduce using rule 49 (kifejezes)
+
+
+state 83
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   44          | kifejezes NAGYOBB_EGYENLO kifejezes .
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    PLUSZ   shift, and go to state 61
+    MINUSZ  shift, and go to state 62
+    SZOR    shift, and go to state 63
+    OSZT    shift, and go to state 64
+
+    $default  reduce using rule 44 (kifejezes)
+
+
+state 84
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   45          | kifejezes KISEBB_EGYENLO kifejezes .
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    PLUSZ   shift, and go to state 61
+    MINUSZ  shift, and go to state 62
+    SZOR    shift, and go to state 63
+    OSZT    shift, and go to state 64
+
+    $default  reduce using rule 45 (kifejezes)
+
+
+state 85
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   46          | kifejezes EGYENLO_EGYENLO kifejezes .
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+
+    $default  reduce using rule 46 (kifejezes)
+
+
+state 86
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   47          | kifejezes NEM_EGYENLO kifejezes .
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+
+    $default  reduce using rule 47 (kifejezes)
+
+
+state 87
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   42          | kifejezes NAGYOBB kifejezes .
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    PLUSZ   shift, and go to state 61
+    MINUSZ  shift, and go to state 62
+    SZOR    shift, and go to state 63
+    OSZT    shift, and go to state 64
+
+    $default  reduce using rule 42 (kifejezes)
+
+
+state 88
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   43          | kifejezes KISEBB kifejezes .
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    PLUSZ   shift, and go to state 61
+    MINUSZ  shift, and go to state 62
+    SZOR    shift, and go to state 63
+    OSZT    shift, and go to state 64
+
+    $default  reduce using rule 43 (kifejezes)
+
+
+state 89
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   38          | kifejezes PLUSZ kifejezes .
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    SZOR  shift, and go to state 63
+    OSZT  shift, and go to state 64
+
+    $default  reduce using rule 38 (kifejezes)
+
+
+state 90
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   39          | kifejezes MINUSZ kifejezes .
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    SZOR  shift, and go to state 63
+    OSZT  shift, and go to state 64
+
+    $default  reduce using rule 39 (kifejezes)
+
+
+state 91
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   40          | kifejezes SZOR kifejezes .
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    $default  reduce using rule 40 (kifejezes)
+
+
+state 92
+
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   41          | kifejezes OSZT kifejezes .
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    $default  reduce using rule 41 (kifejezes)
+
+
+state 93
+
+   27 ciklus_fej: AMIG kifejezes CIKLUS KETTOSPONT .
+
+    $default  reduce using rule 27 (ciklus_fej)
+
+
+state 94
+
+   20 io_utasitas: KI BAL_ZAROJEL kifejezes JOBB_ZAROJEL . PONTOSVESSZO
+
+    PONTOSVESSZO  shift, and go to state 106
+
+
+state 95
+
+   21 io_utasitas: BE BAL_ZAROJEL AZONOSITO JOBB_ZAROJEL . PONTOSVESSZO
+
+    PONTOSVESSZO  shift, and go to state 107
+
+
+state 96
+
+   18 ertekadas: AZONOSITO EGYENLO kifejezes PONTOSVESSZO .
+
+    $default  reduce using rule 18 (ertekadas)
+
+
+state 97
+
+   19 ertekadas: AZONOSITO BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL . EGYENLO kifejezes PONTOSVESSZO
+
+    EGYENLO  shift, and go to state 108
+
+
+state 98
+
+   13 deklaracio: tipus AZONOSITO EGYENLO kifejezes . PONTOSVESSZO
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+    PONTOSVESSZO     shift, and go to state 109
+
+
+state 99
+
+   14 deklaracio: tipus TOMB AZONOSITO BAL_SZOGZAROJEL . EGESZ_SZAM JOBB_SZOGZAROJEL PONTOSVESSZO
+
+    EGESZ_SZAM  shift, and go to state 110
+
+
+state 100
+
+   23 ha_ag_kozos: ha_fej scope_be utasitas_lista scope_ki .
+
+    $default  reduce using rule 23 (ha_ag_kozos)
+
+
+state 101
+
+   26 ha_utasitas: ha_ag_kozos KULONBEN $@1 KETTOSPONT . scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+    $default  reduce using rule 11 (scope_be)
+
+    scope_be  go to state 111
+
+
+state 102
+
+   28 ciklus_utasitas: ciklus_fej scope_be utasitas_lista scope_ki . VEGE PONTOSVESSZO
+
+    VEGE  shift, and go to state 112
+
+
+state 103
+
+   35 kifejezes: EGESZ BAL_ZAROJEL kifejezes JOBB_ZAROJEL .
+
+    $default  reduce using rule 35 (kifejezes)
+
+
+state 104
+
+   36 kifejezes: VALOS BAL_ZAROJEL kifejezes JOBB_ZAROJEL .
+
+    $default  reduce using rule 36 (kifejezes)
+
+
+state 105
+
+   34 kifejezes: AZONOSITO BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL .
+
+    $default  reduce using rule 34 (kifejezes)
+
+
+state 106
+
+   20 io_utasitas: KI BAL_ZAROJEL kifejezes JOBB_ZAROJEL PONTOSVESSZO .
+
+    $default  reduce using rule 20 (io_utasitas)
+
+
+state 107
+
+   21 io_utasitas: BE BAL_ZAROJEL AZONOSITO JOBB_ZAROJEL PONTOSVESSZO .
+
+    $default  reduce using rule 21 (io_utasitas)
+
+
+state 108
+
+   19 ertekadas: AZONOSITO BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL EGYENLO . kifejezes PONTOSVESSZO
+
+    EGESZ        shift, and go to state 23
+    VALOS        shift, and go to state 24
+    NEM          shift, and go to state 25
+    IGAZ         shift, and go to state 26
+    HAMIS        shift, and go to state 27
+    VALOS_SZAM   shift, and go to state 28
+    EGESZ_SZAM   shift, and go to state 29
+    AZONOSITO    shift, and go to state 30
+    BAL_ZAROJEL  shift, and go to state 31
+
+    kifejezes  go to state 113
+
+
+state 109
+
+   13 deklaracio: tipus AZONOSITO EGYENLO kifejezes PONTOSVESSZO .
+
+    $default  reduce using rule 13 (deklaracio)
+
+
+state 110
+
+   14 deklaracio: tipus TOMB AZONOSITO BAL_SZOGZAROJEL EGESZ_SZAM . JOBB_SZOGZAROJEL PONTOSVESSZO
+
+    JOBB_SZOGZAROJEL  shift, and go to state 114
+
+
+state 111
+
+   26 ha_utasitas: ha_ag_kozos KULONBEN $@1 KETTOSPONT scope_be . utasitas_lista scope_ki VEGE PONTOSVESSZO
+
+    error      shift, and go to state 39
+    EGESZ      shift, and go to state 2
+    VALOS      shift, and go to state 3
+    IGAZHAMIS  shift, and go to state 4
+    HA         shift, and go to state 5
+    AMIG       shift, and go to state 6
+    KI         shift, and go to state 7
+    BE         shift, and go to state 8
+    AZONOSITO  shift, and go to state 9
+
+    utasitas_lista   go to state 115
+    utasitas         go to state 12
+    deklaracio       go to state 13
+    tipus            go to state 14
+    ertekadas        go to state 15
+    io_utasitas      go to state 16
+    ha_fej           go to state 17
+    ha_ag_kozos      go to state 18
+    ha_utasitas      go to state 19
+    ciklus_fej       go to state 20
+    ciklus_utasitas  go to state 21
+
+
+state 112
+
+   28 ciklus_utasitas: ciklus_fej scope_be utasitas_lista scope_ki VEGE . PONTOSVESSZO
+
+    PONTOSVESSZO  shift, and go to state 116
+
+
+state 113
+
+   19 ertekadas: AZONOSITO BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL EGYENLO kifejezes . PONTOSVESSZO
+   38 kifejezes: kifejezes . PLUSZ kifejezes
+   39          | kifejezes . MINUSZ kifejezes
+   40          | kifejezes . SZOR kifejezes
+   41          | kifejezes . OSZT kifejezes
+   42          | kifejezes . NAGYOBB kifejezes
+   43          | kifejezes . KISEBB kifejezes
+   44          | kifejezes . NAGYOBB_EGYENLO kifejezes
+   45          | kifejezes . KISEBB_EGYENLO kifejezes
+   46          | kifejezes . EGYENLO_EGYENLO kifejezes
+   47          | kifejezes . NEM_EGYENLO kifejezes
+   48          | kifejezes . ES kifejezes
+   49          | kifejezes . VAGY kifejezes
+
+    ES               shift, and go to state 53
+    VAGY             shift, and go to state 54
+    NAGYOBB_EGYENLO  shift, and go to state 55
+    KISEBB_EGYENLO   shift, and go to state 56
+    EGYENLO_EGYENLO  shift, and go to state 57
+    NEM_EGYENLO      shift, and go to state 58
+    NAGYOBB          shift, and go to state 59
+    KISEBB           shift, and go to state 60
+    PLUSZ            shift, and go to state 61
+    MINUSZ           shift, and go to state 62
+    SZOR             shift, and go to state 63
+    OSZT             shift, and go to state 64
+    PONTOSVESSZO     shift, and go to state 117
+
+
+state 114
+
+   14 deklaracio: tipus TOMB AZONOSITO BAL_SZOGZAROJEL EGESZ_SZAM JOBB_SZOGZAROJEL . PONTOSVESSZO
+
+    PONTOSVESSZO  shift, and go to state 118
+
+
+state 115
+
+    4 utasitas_lista: utasitas_lista . utasitas
+   26 ha_utasitas: ha_ag_kozos KULONBEN $@1 KETTOSPONT scope_be utasitas_lista . scope_ki VEGE PONTOSVESSZO
+
+    error      shift, and go to state 39
+    EGESZ      shift, and go to state 2
+    VALOS      shift, and go to state 3
+    IGAZHAMIS  shift, and go to state 4
+    HA         shift, and go to state 5
+    AMIG       shift, and go to state 6
+    KI         shift, and go to state 7
+    BE         shift, and go to state 8
+    AZONOSITO  shift, and go to state 9
+
+    VEGE  reduce using rule 12 (scope_ki)
+
+    utasitas         go to state 40
+    scope_ki         go to state 119
+    deklaracio       go to state 13
+    tipus            go to state 14
+    ertekadas        go to state 15
+    io_utasitas      go to state 16
+    ha_fej           go to state 17
+    ha_ag_kozos      go to state 18
+    ha_utasitas      go to state 19
+    ciklus_fej       go to state 20
+    ciklus_utasitas  go to state 21
+
+
+state 116
+
+   28 ciklus_utasitas: ciklus_fej scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO .
+
+    $default  reduce using rule 28 (ciklus_utasitas)
+
+
+state 117
+
+   19 ertekadas: AZONOSITO BAL_SZOGZAROJEL kifejezes JOBB_SZOGZAROJEL EGYENLO kifejezes PONTOSVESSZO .
+
+    $default  reduce using rule 19 (ertekadas)
+
+
+state 118
+
+   14 deklaracio: tipus TOMB AZONOSITO BAL_SZOGZAROJEL EGESZ_SZAM JOBB_SZOGZAROJEL PONTOSVESSZO .
+
+    $default  reduce using rule 14 (deklaracio)
+
+
+state 119
+
+   26 ha_utasitas: ha_ag_kozos KULONBEN $@1 KETTOSPONT scope_be utasitas_lista scope_ki . VEGE PONTOSVESSZO
+
+    VEGE  shift, and go to state 120
+
+
+state 120
+
+   26 ha_utasitas: ha_ag_kozos KULONBEN $@1 KETTOSPONT scope_be utasitas_lista scope_ki VEGE . PONTOSVESSZO
+
+    PONTOSVESSZO  shift, and go to state 121
+
+
+state 121
+
+   26 ha_utasitas: ha_ag_kozos KULONBEN $@1 KETTOSPONT scope_be utasitas_lista scope_ki VEGE PONTOSVESSZO .
+
+    $default  reduce using rule 26 (ha_utasitas)

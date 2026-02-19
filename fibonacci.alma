@@ -1,0 +1,23 @@
+egész n egyenlő 10;
+egész a egyenlő 0;
+egész b egyenlő 1;
+egész i egyenlő 0;
+
+ha n egyenlővele 0 akkor:
+    ki(0);
+vége;
+
+ha n egyenlővele 1 akkor:
+    ki(1);
+vége;
+
+ha n nagyobb 1 akkor:
+    amig i kisebb n minusz 1 ciklus:
+        egész temp egyenlő a plusz b;
+        a egyenlő b;
+        b egyenlő temp;
+        i egyenlő i plusz 1;
+    vége;
+    
+    ki(b);
+vége;

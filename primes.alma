@@ -1,0 +1,25 @@
+egész n egyenlő 29;
+igazhamis prim egyenlő igaz;
+egész i egyenlő 2;
+
+ki(n);
+
+ha n kisebbegyenlő 1 akkor:
+    prim egyenlő hamis;
+vége;
+
+amig i kisebb n ciklus:
+    egész maradek egyenlő n minusz (n osztva i szor i);
+    
+    ha maradek egyenlővele 0 akkor:
+        prim egyenlő hamis;
+    vége;
+    
+    i egyenlő i plusz 1;
+vége;
+
+ha prim egyenlővele igaz akkor:
+    ki(1);
+különben:
+    ki(0);
+vége;

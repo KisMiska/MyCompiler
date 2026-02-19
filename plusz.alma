@@ -1,0 +1,49 @@
+egész tömb adatok[5];
+egész n egyenlő 12.12;
+egész i egyenlő 11 plusz 11.0;
+egész j egyenlő 0;
+egész temp egyenlő 0;
+
+adatok[0] egyenlő 1.0 plusz 1;
+adatok[1] egyenlő 34;
+adatok[2] egyenlő 25;
+adatok[3] egyenlő 12;
+adatok[4] egyenlő 22;
+
+ki(adatok[0]);
+
+i2 egyenlő 0;
+amig i kisebb n ciklus:
+    j egyenlő 0;
+    egész limit egyenlő n minusz i minusz 1;
+
+    amig j kisebb limit ciklus:
+        egész a egyenlő adatok[j];
+        egész b egyenlő adatok[j plusz 1];
+
+        ha a nagyobb b akkor:
+            egész ideiglenes egyenlő adatok[j];
+            adatok[j] egyenlő adatok[j plusz 1];
+            adatok[j plusz 1] egyenlő ideiglenes;
+        vége;
+        
+        j egyenlő j plusz 1;
+    vége;
+    
+    i egyenlő i plusz 1;
+vége;
+
+ki(adatok[0]);
+ki(adatok);
+
+valós osszeg egyenlő 0.0;
+i egyenlő 0;
+amig i kisebb n ciklus:
+    osszeg egyenlő osszeg plusz adatok[i];
+    i egyenlő i plusz 1;
+vége;
+
+valós atlag egyenlő osszeg osztva valós(n);
+
+ki(osszeg);
+ki(atlag);
